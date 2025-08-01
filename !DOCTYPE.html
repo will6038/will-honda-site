@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Will Honda - Consultor Honda</title>
+  <style>
+    :root {
+      --red-honda: #d70000;
+      --dark-red: #900;
+      --text-dark: #222;
+      --bg-light: #f5f5f5;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--red-honda), var(--dark-red));
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header img {
+      width: 120px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    nav {
+      background: var(--dark-red);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 12px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: auto;
+      background: #fff;
+      margin-top: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: var(--red-honda);
+      margin-bottom: 15px;
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+      padding: 14px 24px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 18px;
+      display: inline-block;
+      margin-top: 12px;
+      transition: 0.3s;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1ebe5b;
+    }
+
+    .btn-detalhes {
+      background: var(--red-honda);
+      color: white;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .btn-detalhes:hover {
+      background: var(--dark-red);
+    }
+
+    .moto-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    ul li {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    form input, form button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    form button {
+      background: var(--red-honda);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      border: none;
+    }
+
+    form button:hover {
+      background: var(--dark-red);
+    }
+
+    footer {
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    footer .social-icons a {
+      color: #fff;
+      margin: 0 10px;
+      font-size: 22px;
+      text-decoration: none;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      gap: 16px;
+      scroll-behavior: smooth;
+      padding: 10px 0;
+    }
+
+    .carousel .moto-card img {
+      width: 250px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .modal-content img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    .close-btn {
+      background: var(--red-honda);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      margin-top: 12px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .close-btn:hover {
+      background: var(--dark-red);
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 24px; }
+      section { padding: 30px 15px; }
+      .carousel .moto-card img { width: 180px; }
+    }
+  </style>
+  <script>
+    const motos = {
+      "CG 160": {
+        descricao: "A CG 160 é econômica, resistente e perfeita para o dia a dia.",
+        preco: "A partir de R$ 14.000",
+        imagem: "https://motos.honda.com.br/images/CG160Fan.png"
+      },
+      "BIZ 125": {
+        descricao: "A Biz 125 combina praticidade, conforto e economia.",
+        preco: "A partir de R$ 13.000",
+        imagem: "https://motos.honda.com.br/images/Biz125.png"
+      },
+      "CB 300F": {
+        descricao: "A CB 300F tem design moderno e ótimo desempenho.",
+        preco: "A partir de R$ 20.000",
+        imagem: "https://motos.honda.com.br/images/CB300F.png"
+      },
+      "XRE 300": {
+        descricao: "A XRE 300 é a moto ideal para aventuras e viagens.",
+        preco: "A partir de R$ 22.000",
+        imagem: "https://motos.honda.com.br/images/XRE300.png"
+      }
+    };
+
+    function mostrarDetalhes(modelo) {
+      const moto = motos[modelo];
+      if (!moto) return;
+
+      document.getElementById("modal-img").src = moto.imagem;
+      document.getElementById("modal-title").innerText = modelo;
+      document.getElementById("modal-desc").innerText = moto.descricao;
+      document.getElementById("modal-price").innerText = moto.preco;
+
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function fecharModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    function enviarSimulacao(e) {
+      e.preventDefault();
+      const nome = document.querySelector('form input[type=text]').value;
+      const telefone = document.querySelector('form input[type=tel]').value;
+      const modelo = document.querySelectorAll('form input[type=text]')[1].value;
+      const msg = `Olá Will Honda! Meu nome é ${nome}, telefone ${telefone}, tenho interesse no modelo ${modelo}.`;
+      window.open(`https://wa.me/5547999726579?text=${encodeURIComponent(msg)}`);
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <img src="https://via.placeholder.com/120" alt="Foto do vendedor" />
+    <h1>Will Honda</h1>
+    <p>Especialista em Consórcio, Financiamento e Compra à Vista</p>
+    <a class="btn-whatsapp" href="https://wa.me/5547999726579" target="_blank">💬 Fale comigo no WhatsApp</a>
+  </header>
+
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#planos">Planos</a>
+    <a href="#modelos">Modelos</a>
+    <a href="#simulador">Simulação</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <section id="sobre">
+    <h2>Sobre Mim</h2>
+    <p>Sou consultor Honda especializado em ajudar clientes a conquistar sua moto nova da melhor forma possível: consórcio, financiamento ou à vista. Atendimento rápido e transparente!</p>
+  </section>
+
+  <section id="planos">
+    <h2>Planos Disponíveis</h2>
+    <ul>
+      <li>✅ Consórcio Honda com parcelas que cabem no seu bolso</li>
+      <li>✅ Financiamento com as melhores taxas</li>
+      <li>✅ Compra à vista com condições exclusivas</li>
+    </ul>
+  </section>
+
+  <section id="modelos">
+    <h2>Modelos em Destaque</h2>
+    <div class="carousel">
+      <div class="moto-card">
+        <img src="https://motos.honda.com.br/images/CG160Fan.png" alt="CG 160" />
+        <button class="btn-detalhes" onclick="mostrarDetalhes('CG 160')">Ver detalhes</button>
+      </div>
+      <div class="moto-card">
+        <img src="https://motos.honda.com.br/images/Biz125.png" alt="BIZ 125" />
+        <button class="btn-detalhes" onclick="mostrarDetalhes('BIZ 125')">Ver detalhes</button>
+      </div>
+      <div class="moto-card">
+        <img src="https://motos.honda.com.br/images/CB300F.png" alt="CB 300F" />
+        <button class="btn-detalhes" onclick="mostrarDetalhes('CB 300F')">Ver detalhes</button>
+      </div>
+      <div class="moto-card">
+        <img src="https://motos.honda.com.br/images/XRE300.png" alt="XRE 300" />
+        <button class="btn-detalhes" onclick="mostrarDetalhes('XRE 300')">Ver detalhes</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="simulador">
+    <h2>Solicite uma Simulação</h2>
+    <form onsubmit="enviarSimulacao(event)">
+      <label>Nome:</label>
+      <input type="text" required />
+      <label>Telefone:</label>
+      <input type="tel" required />
+      <label>Modelo de Interesse:</label>
+      <input type="text" />
+      <button type="submit">Enviar Solicitação via WhatsApp</button>
+    </form>
+  </section>
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <p>📱 WhatsApp: <a href="https://wa.me/5547999726579" target="_blank">Clique aqui</a></p>
+    <p>📸 Instagram: <a href="https://www.instagram.com/willdahonda_/" target="_blank">@willdahonda_</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 - Will Honda | Desenvolvido para atendimento personalizado</p>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/willdahonda_/" target="_blank">📸</a>
+      <a href="https://wa.me/5547999726579" target="_blank">💬</a>
+      <a href="#">🌐</a>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5547999726579" target="_blank">💬</a>
+
+  <!-- Modal Popup -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h3 id="modal-title"></h3>
+      <img id="modal-img" alt="Imagem da moto" />
+      <p id="modal-desc"></p>
+      <strong id="modal-price"></strong>
+      <br />
+      <button class="close-btn" onclick="fecharModal()">Fechar</button>
+    </div>
+  </div>
+
+</body>
+</html>
